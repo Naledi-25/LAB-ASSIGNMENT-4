@@ -1,0 +1,73 @@
+EXERCISE 1:
+
+1.1 Original DataFrame: Column C has 2 missing values, Column D has 1 missing value.
+1.2   Drop rows when only a few rows are incomplete.
+      Drop columns when an entire feature has many missing values.
+1.3  Strategy = 'mean': replaces missing with column mean.
+     Strategy = 'median': replaces with median.
+     Strategy = 'most_frequent': replaces with mode (useful for categorical categories are discrete, not numerical averages).
+
+EXERCISE 2:
+2.2   Labels encoded as integers (e.g., class1 → 0, class2 → 1).
+      Reason: Classifiers need numeric values, not strings. If not encoded, many ML algorithms will throw errors. 
+2.3                                                     
+Multicollinearity: occurs because one column can be predicted from others.
+Dropping one dummy column avoids redundancy
+
+EXERCISE 3:
+3.1 Stratify=y ensures class proportions in train/test are the same as in the original dataset (avoids class imbalance bias). 
+
+EXERCISE 4 :
+4.2 Standardization works better when data follows a normal distribution or when used in algorithms like SVM, Logistic Regression, and PCA.
+   Normalization is preferred for distance-based algorithms (e.g., KNN, k-means) 
+
+EXERCISE 5:
+5.1               
+C small (e.g., 0.1) → stronger regularization → more coefficients shrink to zero (sparse model).
+C large (e.g., 10) → weaker regularization → more features kept.
+Coefficients vs. C plot shows sparsity decreasing as C increases
+
+5.2
+SBS reduces features step by step.
+Accuracy curve: initially stable, then may drop after too many features removed.
+Selected subset still gives high accuracy compared to full feature set. 
+
+5.3
+Top features (example, usually):Flavanoids, Color intensity, Proline (exact ranking depends on training).
+SelectFromModel(threshold=0.1) : keeps only features with importance > 0.1.
+Comparison:
+RF highlights globally important features.
+SBS finds feature subsets that optimize accuracy for a specific model.
+
+CONCLUSION :                                                    
+
+Why is handling missing data important?
+ Missing data can bias results or make algorithms fail.
+
+When to use one-hot vs. label encoding?
+ One-hot = nominal features (no order).
+ Label encoding = ordinal or class labels.
+
+How does feature scaling impact KNN/SVM?
+ KNN: distances would be skewed without scaling.
+ SVM: gradient optimization converges better with scaled features.
+
+Compare L1 vs. SBS for feature selection:
+L1 (regularization): automatic, fast, but depends on model.
+SBS: model-agnostic, but slower and computationally expensivE                                                     
+                                                     
+                                                     
+
+
+
+                                                     
+
+
+
+
+
+                                                     
+                                                     
+                                                     
+                                                     
+                                                     
